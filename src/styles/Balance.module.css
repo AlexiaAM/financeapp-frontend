@@ -1,0 +1,28 @@
+.card {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 24px;
+}
+
+.label {
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.amount {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.positive {
+    color: #16a34a;
+}
+
+.negative {
+    color: #dc2626;
+}
