@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import api from '../services/api';
 import styles from '../styles/MonthlySummary.module.css';
 
@@ -9,11 +9,7 @@ function MonthlySummary() {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    loadSummary();
-  }, [year, month]);
-
-  const loadSummary = async () => {
+  const loadSummary = useCallback(async () => {
     setLoading(true);
     try {
       const response = await api.get(`/transactions/summary?year=${year}&month=${month}`);
@@ -23,7 +19,11 @@ function MonthlySummary() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [year, month]);
+
+  useEffect(() => {
+    loadSummary();
+  }, [loadSummary]);
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
